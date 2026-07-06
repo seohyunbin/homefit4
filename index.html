@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#fefbfc" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>HOMEfit</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <section class="week-bar" id="weekBar" aria-label="Week selector"></section>
+
+      <main class="main-panel">
+        <section class="day-strip" aria-label="Selected day summary">
+          <div class="day-copy">
+            <p class="panel-kicker">Selected date</p>
+            <strong id="selectedDateText">Monday, Jul 6, 2026</strong>
+            <span id="selectedDateSubtext">Current time 09:00</span>
+          </div>
+
+          <div class="day-chip">
+            <p class="panel-kicker">Day</p>
+            <strong id="dayTitle">Monday</strong>
+          </div>
+        </section>
+
+        <section class="routine-grid" id="routineGrid" aria-label="Workout videos">
+          <article class="slot-card" data-slot="morning">
+            <div class="slot-banner">
+              <div>
+                <p class="slot-label">morning</p>
+                <h2>morning</h2>
+              </div>
+              <button
+                type="button"
+                class="slot-add"
+                data-slot="morning"
+                aria-label="Add video to morning"
+              >
+                +
+              </button>
+            </div>
+            <ul class="video-list" id="morningList"></ul>
+          </article>
+
+          <article class="slot-card" data-slot="faceMorning">
+            <div class="slot-banner">
+              <div>
+                <p class="slot-label">face</p>
+                <h2>face</h2>
+              </div>
+              <button
+                type="button"
+                class="slot-add"
+                data-slot="faceMorning"
+                aria-label="Add video to face"
+              >
+                +
+              </button>
+            </div>
+            <ul class="video-list" id="faceMorningList"></ul>
+          </article>
+
+          <article class="slot-card" data-slot="night">
+            <div class="slot-banner">
+              <div>
+                <p class="slot-label">night</p>
+                <h2>night</h2>
+              </div>
+              <button
+                type="button"
+                class="slot-add"
+                data-slot="night"
+                aria-label="Add video to night"
+              >
+                +
+              </button>
+            </div>
+            <ul class="video-list" id="nightList"></ul>
+          </article>
+
+          <article class="slot-card" data-slot="faceNight">
+            <div class="slot-banner">
+              <div>
+                <p class="slot-label">face</p>
+                <h2>face</h2>
+              </div>
+              <button
+                type="button"
+                class="slot-add"
+                data-slot="faceNight"
+                aria-label="Add video to face"
+              >
+                +
+              </button>
+            </div>
+            <ul class="video-list" id="faceNightList"></ul>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+    <section
+      class="video-modal"
+      id="videoModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="videoModalTitle"
+      hidden
+    >
+      <div class="video-sheet">
+        <div class="video-sheet-head">
+          <div>
+            <p class="panel-kicker">Add video</p>
+            <h2 id="videoModalTitle">Add a new video</h2>
+            <p class="video-modal-slot" id="videoModalSlot">morning</p>
+          </div>
+          <button type="button" class="icon-close" id="closeModal" aria-label="Close">
+            ×
+          </button>
+        </div>
+
+        <form class="video-form" id="videoForm">
+          <label class="field">
+            <span>Title</span>
+            <input
+              type="text"
+              name="title"
+              autocomplete="off"
+              placeholder="Workout title"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>YouTube URL</span>
+            <input
+              type="url"
+              name="url"
+              autocomplete="off"
+              placeholder="Optional"
+            />
+          </label>
+
+          <label class="field">
+            <span>Time</span>
+            <input type="time" name="time" required />
+          </label>
+
+          <label class="field">
+            <span>Memo</span>
+            <textarea
+              name="memo"
+              rows="3"
+              placeholder="Optional note"
+            ></textarea>
+          </label>
+
+          <div class="video-form-actions">
+            <button type="button" class="secondary-btn" id="cancelModal">
+              Cancel
+            </button>
+            <button type="submit" class="primary-btn">Save video</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <template id="videoTemplate">
+      <li class="video-card">
+        <button type="button" class="video-main">
+          <span class="video-meta">
+            <strong class="video-time"></strong>
+            <span class="video-source">YouTube</span>
+          </span>
+          <span class="video-copy">
+            <span class="video-title"></span>
+            <span class="video-note"></span>
+          </span>
+        </button>
+        <button type="button" class="video-delete" aria-label="Delete video">
+          Delete
+        </button>
+      </li>
+    </template>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
